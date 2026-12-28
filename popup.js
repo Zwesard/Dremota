@@ -84,7 +84,7 @@ function renderTabs() {
       meta.append(el("span", { className: "tab-host", textContent: description, title: description }));
     }
     const info = el("div", { className: "tab-info" },
-      el("span", { className: "tab-title", textContent: tab.title, title: tab.title }), meta);
+      el("span", { className: "tab-title", textContent: tab.title, title: tab.title }));
 
     const actions = el("div", { className: "tab-actions" });
     const tempLabel = tab.temp ? "Снять временную защиту" : "Не выгружать 1 час";
@@ -108,7 +108,8 @@ function renderTabs() {
       site.onclick = () => perform(() => saveSites([...settings.sites, tab.host]));
       actions.append(site);
     }
-    return el("li", { className: "tab-row" }, keep, info, actions);
+    info.append(el("div", { className: "tab-bottom" }, meta, actions));
+    return el("li", { className: "tab-row" }, keep, info);
   }));
   $("empty").hidden = found.length > 0;
   $("count").textContent = query || filter !== "all"
