@@ -89,7 +89,9 @@ test("действия остаются доступны под название
 
 test("компактная ширина и сжатие длинных строк", () => {
   const css = read("popup.css");
-  assert.match(css, /html\s*\{\s*width:\s*300px/);
+  assert.match(css, /body\s*\{[^}]*\bwidth:\s*300px\s*;/);
+  assert.doesNotMatch(css, /html\s*\{[^}]*\bwidth\s*:/);
+  assert.match(read("popup.html"), /^<!DOCTYPE html>/i);
   assert.doesNotMatch(css, /100vw/);
   assert.match(css, /repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
   assert.match(css, /\.tab-title\s*\{[^}]*text-overflow:\s*ellipsis/);

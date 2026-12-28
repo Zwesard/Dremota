@@ -29,10 +29,11 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-/* Firefox sizes the popup from the document's intrinsic dimensions. */
-html { width: 300px; }
+/* Firefox uses the body size when calculating the popup dimensions. */
+html { margin: 0; padding: 0; }
 body {
-  width: 100%;
+  width: 300px;
+  max-width: 300px;
   min-width: 0;
   margin: 0;
   background: var(--bg);
@@ -187,7 +188,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 .tab-row > input { margin: 3px 0 0; width: 16px; height: 16px; }
 .tab-info { min-width: 0; }
-.tab-title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.tab-title { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .tab-bottom { justify-content: space-between; gap: 3px; margin-top: 3px; }
 .tab-meta { display: flex; align-items: center; gap: 3px; min-width: 0; overflow: hidden; }
 .tab-host { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
