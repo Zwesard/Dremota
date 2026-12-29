@@ -196,7 +196,7 @@ async function init() {
       await refresh();
       const skipped = Object.entries(result.skipped).map(([reason, n]) => reason + ": " + n).join(", ");
       message("Выгружено: " + result.done + ". Отказов: " + result.failed +
-        (skipped ? ". Пропущено — " + skipped : "") +
+        (skipped ? ". Пропущено: " + skipped : "") +
         (result.error ? ". " + result.error : ""));
     } finally {
       button.disabled = false;

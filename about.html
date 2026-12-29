@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>О расширении Дремота</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="about.css">
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <img src="icons/dremota-128.png" width="72" height="72" alt="">
+      <div>
+        <p class="eyebrow">Расширение для Firefox</p>
+        <h1>Дремота</h1>
+        <p class="version" id="version"></p>
+      </div>
+    </header>
+    <section class="intro" aria-labelledby="about-heading">
+      <h2 id="about-heading">О расширении</h2>
+      <p>Дремота помогает освободить память Firefox. Неактивные вкладки выгружаются после заданного времени простоя и снова загружаются, когда вы к ним возвращаетесь.</p>
+      <div class="features">
+        <article><h3>Автоматическая выгрузка</h3><p>Выберите время простоя. Автоматику можно выключить в окне расширения.</p></article>
+        <article><h3>Защита вкладок</h3><p>Отметьте нужную вкладку, включите защиту на час или добавьте сайт в список.</p></article>
+        <article><h3>Список вкладок</h3><p>Находите вкладки по названию или сайту и смотрите, какие из них уже выгружены.</p></article>
+      </div>
+    </section>
+    <section class="settings" aria-labelledby="settings-heading">
+      <h2 id="settings-heading">Настройки</h2>
+      <p class="muted">Изменения сохраняются автоматически.</p>
+      <label class="setting">Выгружать после простоя
+        <span><input id="minutes" type="number" min="1" max="1440" step="1"> мин</span>
+      </label>
+      <label class="setting">Автоматическая выгрузка <input id="enabled" type="checkbox"></label>
+      <label class="setting">Оставлять закреплённые вкладки <input id="keepPinned" type="checkbox"></label>
+      <label class="setting">Оставлять вкладки со звуком <input id="keepAudible" type="checkbox"></label>
+      <label class="setting">Не выгружать без интернета <input id="keepOffline" type="checkbox"></label>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <footer>
+      <a href="https://github.com/Zwesard/Dremota" target="_blank" rel="noopener">Проект на GitHub</a>
+      <a href="https://github.com/Zwesard/Dremota/blob/main/LICENSE" target="_blank" rel="noopener">Лицензия MIT</a>
+      <span>Автор: Zwesard</span>
+    </footer>
+  </main>
+  <script src="about.js"></script>
+</body>
+</html>

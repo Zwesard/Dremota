@@ -1,0 +1,51 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f1f5f3;
+  --card: #fff;
+  --text: #192e2a;
+  --muted: #526761;
+  --line: #d7e2de;
+  --accent: #087864;
+  --soft: #e8f3ef;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #202725;
+    --card: #293330;
+    --text: #ecf4f0;
+    --muted: #adc0b8;
+    --line: #40514a;
+    --accent: #55c5a6;
+    --soft: #233e36;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 20px; }
+h1, h2, h3, p { margin: 0; }
+.hero { display: flex; align-items: center; gap: 18px; padding: 22px 0 28px; }
+.hero img { border-radius: 17px; }
+.eyebrow, .version, .muted, footer { color: var(--muted); font-size: 14px; }
+.eyebrow { font-weight: 600; }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.15; }
+h2 { font-size: 23px; margin-bottom: 8px; }
+h3 { font-size: 16px; margin-bottom: 4px; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 16px; }
+.intro > p { max-width: 68ch; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 20px; }
+article { background: var(--soft); border-radius: 10px; padding: 14px; }
+article p { color: var(--muted); font-size: 14px; }
+.settings .muted { margin-bottom: 12px; }
+.setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+input { accent-color: var(--accent); font: inherit; }
+input[type="number"] { width: 76px; padding: 5px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--text); }
+input[type="checkbox"] { width: 19px; height: 19px; flex: none; }
+input:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#status { color: var(--muted); font-size: 14px; }
+footer { display: flex; flex-wrap: wrap; gap: 14px; padding: 8px 2px; }
+a { color: var(--accent); }
+@media (max-width: 480px) {
+  main { padding: 12px; }
+  section { padding: 16px; }
+  .hero { gap: 12px; padding: 12px 0 20px; }
+}

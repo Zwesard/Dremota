@@ -1,8 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "Дремота — выгрузка вкладок",
-  "version": "1.20",
-  "description": "Выгружает неактивные вкладки из памяти, кроме тех, что вы защитили.",
+  "name": "Дремота",
+  "version": "1.21",
+  "description": "Освобождает память Firefox, выгружая неактивные вкладки. Позволяет выбрать время простоя и сохранить нужные вкладки и сайты.",
+  "author": "Zwesard",
+  "homepage_url": "https://github.com/Zwesard/Dremota",
   "permissions": [
     "tabs",
     "storage",
@@ -17,12 +19,25 @@
   },
   "action": {
     "default_title": "Дремота",
-    "default_icon": "icon.svg",
+    "default_icon": {
+      "16": "icons/dremota-16.png",
+      "32": "icons/dremota-32.png",
+      "48": "icons/dremota-48.png"
+    },
     "default_popup": "popup.html"
   },
   "icons": {
-    "48": "icon.svg",
-    "96": "icon.svg"
+    "16": "icons/dremota-16.png",
+    "32": "icons/dremota-32.png",
+    "48": "icons/dremota-48.png",
+    "64": "icons/dremota-64.png",
+    "96": "icons/dremota-96.png",
+    "128": "icons/dremota-128.png",
+    "256": "icons/dremota-256.png"
+  },
+  "options_ui": {
+    "page": "about.html",
+    "open_in_tab": true
   },
   "browser_specific_settings": {
     "gecko": {

@@ -27,7 +27,7 @@ async function setKept(id, value) {
   else await browser.sessions.removeTabValue(id, KEEP);
 }
 
-// Временная защита: "hour" — на час, "session" — до перезапуска, null — снять
+// Временная защита: "hour" на час, "session" до перезапуска, null снимает защиту.
 const HOUR = 3600000;
 const sessionList = async () => (await browser.storage.session.get({ temp: [] })).temp;
 
@@ -51,7 +51,7 @@ async function discardTab(id) {
   return (await browser.tabs.get(id)).discarded;
 }
 
-// Почему вкладку нельзя выгружать (null — можно)
+// Причина пропуска вкладки. Если причины нет, вкладку можно выгрузить.
 async function protection(tab, s) {
   if (tab.active) return "открыта сейчас";
   if (await isKept(tab.id)) return "отмечена вами";
