@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Дремота",
-  "version": "1.21",
+  "version": "1.22",
   "description": "Освобождает память Firefox, выгружая неактивные вкладки. Позволяет выбрать время простоя и сохранить нужные вкладки и сайты.",
   "author": "Zwesard",
   "homepage_url": "https://github.com/Zwesard/Dremota",

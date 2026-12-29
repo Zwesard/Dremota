@@ -151,19 +151,13 @@ async function refresh() {
 
 async function init() {
   const initial = await browser.storage.local.get(DEFAULTS);
-  for (const key of ["enabled", "keepPinned", "keepAudible", "keepOffline"]) {
+  for (const key of ["enabled"]) {
     $(key).checked = initial[key];
     $(key).onchange = () => perform(async () => {
       await browser.storage.local.set({ [key]: $(key).checked });
       await refresh();
     });
   }
-  $("minutes").value = initial.minutes;
-  $("minutes").onchange = () => perform(async () => {
-    const value = Math.min(1440, Math.max(1, Math.round(+$("minutes").value) || DEFAULTS.minutes));
-    $("minutes").value = value;
-    await browser.storage.local.set({ minutes: value });
-  });
   $("version").textContent = "Версия " + browser.runtime.getManifest().version;
   $("search").oninput = renderTabs;
   for (const button of document.querySelectorAll("[data-filter]")) {
